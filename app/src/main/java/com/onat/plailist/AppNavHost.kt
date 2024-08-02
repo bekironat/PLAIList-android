@@ -16,6 +16,7 @@ import androidx.navigation.compose.composable
 import com.onat.plailist.screen.HomeScreen
 import com.onat.plailist.screen.OnboardingScreen
 import com.onat.plailist.screen.PlayerScreen
+import com.onat.plailist.screen.PlaylistScreen
 
 enum class Screen {
     HOME,
@@ -48,7 +49,7 @@ fun AppNavHost(
             HomeScreen(navController)
         }
         composable(NavigationItem.Playlist.route) {
-            HomeScreen(navController)
+            PlaylistScreen(navController)
         }
         composable(NavigationItem.Player.route) {
             PlayerScreen(navController)
