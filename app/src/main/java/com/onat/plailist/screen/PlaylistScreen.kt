@@ -1,5 +1,7 @@
 package com.onat.plailist.screen
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.imePadding
@@ -7,13 +9,13 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.rememberTopAppBarState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
-import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.onat.plailist.TopBar
 import com.onat.plailist.model.AppleTrack
@@ -29,19 +31,26 @@ fun PlaylistResultView(result: List<AppleTrack>) {
 }
 
 @Composable
-fun EmptView() {
-    TODO("Not yet implemented")
+fun EmptyView() {
+    Box(modifier = Modifier.background(Color.Transparent))
 }
 
 
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun PlaylistScreen(navController: NavController, viewModel: PlaylistViewModel = koinInject()) {
+fun PlaylistScreen(
+    navController: NavController,
+    viewModel: PlaylistViewModel = koinInject(),
+    promptId: String?
+) {
+    LaunchedEffect(Unit) {
+        viewModel.loadTracks(promptId ?: "")
+    }
     val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior(rememberTopAppBarState())
-
     Scaffold(
-        modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection)
+        modifier = Modifier
+            .nestedScroll(scrollBehavior.nestedScrollConnection)
             .systemBarsPadding(),
         topBar = {
             TopBar(scrollBehavior)
@@ -55,8 +64,8 @@ fun PlaylistScreen(navController: NavController, viewModel: PlaylistViewModel = 
         ) {
             when (val viewState = viewModel.viewState) {
                 is ViewState.Failure -> ErrorView(viewState.reason)
-                ViewState.Initial -> EmptView()
-                ViewState.Loading -> LoadingView()
+                is ViewState.Initial -> EmptyView()
+                is ViewState.Loading -> LoadingView()
                 is ViewState.Success -> PlaylistResultView(
                     result = viewState.data as? List<AppleTrack> ?: emptyList()
                 )

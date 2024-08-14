@@ -79,8 +79,10 @@ dependencies {
     implementation(libs.androidx.navigation.compose)
     implementation(libs.material)
     implementation(libs.ktor.client.okhttp)
+    implementation(libs.ktor.client.logging)
+    implementation(libs.ktor.client.auth)
     implementation(files("../mediaplayback-release-1.1.1.aar"))
-    implementation(files("../musickitauth-release-1.1.2.aar"))
+    //implementation(files("../musickitauth-release-1.1.2.aar"))
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)

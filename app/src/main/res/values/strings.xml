@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">PLAIList</string>
-    <string name="developer_token">eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6IllPVVJfS0VZX0lEIn0.eyJpYXQiOjE3MjI1MTM2NDMsImV4cCI6MTc1MzYxNzY0MywiaXNzIjoiWU9VUl9URUFNX0lEIn0.rqjsrpZAVcUbJLMECTKolMcPyD05XLgH4MP7u9htaFCdLRfrOYTomsXHulO73GpEpAliB93VZy9N-AdBc2BFKg</string>
+    <string name="developer_token">eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6IjIySDQ3NEdaMjUifQ.eyJpYXQiOjE3MjM1NzIyNjMsImV4cCI6MTczOTEyNDI2MywiaXNzIjoiVjY2RDU4VjJTOCJ9.DWzx-wIvPjJhzgJtln35qAUPl_qqCCfnUu3HhfOQzkAK-BPxMErL7DgxQHahYM4qmnZzg987d9q6_i7CSk75yQ</string>
 </resources>

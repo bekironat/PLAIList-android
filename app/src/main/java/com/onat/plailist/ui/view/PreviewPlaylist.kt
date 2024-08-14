@@ -25,13 +25,14 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.google.android.material.button.MaterialButton
+import com.onat.plailist.model.AIPlaylist
 import com.onat.plailist.model.AIServicePrompt
 import com.onat.plailist.model.ChatMessage
 import com.onat.plailist.model.PlaylistTrack
 
 @Composable
 fun PreviewPlaylist(result: AIServicePrompt?, onChatSelected: (AIServicePrompt?)-> Unit = {}) {
-    val playlist = result?.playlist ?: emptyList()
+    val playlist = result?.playlist?.tracks ?: emptyList()
     Column(modifier = Modifier
         .fillMaxSize()) {
         playlist.forEachIndexed { index, it ->
@@ -90,12 +91,11 @@ fun IndexCircle(index: Int) {
 @Composable
 fun PreviewPlaylistPreview() {
     PreviewPlaylist(result = AIServicePrompt(
-        title = "Rock Trips",
         prompt = "Rock trips",
-        playlist = listOf( PlaylistTrack("Black Wind, Fire and Steel","Manowar","Fighting the World"),
+        playlist = AIPlaylist( title = "Rock Trips", tracks =  listOf( PlaylistTrack("Black Wind, Fire and Steel","Manowar","Fighting the World"),
                 PlaylistTrack("Tornado Of Souls","Megadeth","Rust In Peace"),
                 PlaylistTrack("Fade to black","Metallica","Master of Puppets")
-            )
+            ))
         )
     )
 }

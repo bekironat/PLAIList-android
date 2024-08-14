@@ -37,10 +37,13 @@ koin-core = { module = "io.insert-koin:koin-core" }
 koin-androidx-compose = { module = "io.insert-koin:koin-androidx-compose" }
 ktor-client-core = {group = "io.ktor", name = "ktor-client-core", version.ref = "ktor-version" }
 ktor-client-cio = {group = "io.ktor", name = "ktor-client-cio", version.ref = "ktor-version" }
+ktor-client-okhttp = { module = "io.ktor:ktor-client-okhttp", version.ref = "ktor-version" }
+ktor-client-logging =  {group = "io.ktor", name ="ktor-client-logging", version.ref = "ktor-version"}
+ktor-client-auth =  {group = "io.ktor", name ="ktor-client-auth", version.ref = "ktor-version"}
 generative-ai = { module = "com.google.ai.client.generativeai:generativeai", version.ref = "gemini" }
 androidx-navigation-compose = { group = "androidx.navigation", name = "navigation-compose", version.ref = "navigationCompose" }
 material = { group = "com.google.android.material", name = "material", version.ref = "material" }
-ktor-client-okhttp = { module = "io.ktor:ktor-client-okhttp", version.ref = "ktor-version" }
+
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
 jetbrains-kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }

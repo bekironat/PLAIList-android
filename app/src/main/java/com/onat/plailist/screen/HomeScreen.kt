@@ -44,15 +44,20 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
+import com.onat.plailist.NavigationItem
+import com.onat.plailist.Screen
 import com.onat.plailist.TopBar
+import com.onat.plailist.model.AIPlaylist
 import com.onat.plailist.model.AIServicePrompt
 import com.onat.plailist.model.ChatMessage
+import com.onat.plailist.model.DataStore
 import com.onat.plailist.model.MessageType
 import com.onat.plailist.model.Origin
 import com.onat.plailist.service.GeminiService
 import com.onat.plailist.ui.theme.Purple40
 import com.onat.plailist.ui.view.PreviewPlaylist
 import com.onat.plailist.viewmodels.HomeViewModel
+import kotlinx.serialization.KSerializer
 import org.koin.compose.koinInject
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -72,7 +77,11 @@ fun HomeScreen(navController: NavController, viewModel: HomeViewModel = koinInje
             .padding(padding)
             .imePadding()) {
             ChatMessageList(chats = viewModel.chatMessages, modifier = Modifier.padding(16.dp)
-                .fillMaxSize().weight(1f))
+                .fillMaxSize().weight(1f), onChatSelected = { prompt ->
+                if (prompt != null) {
+                    navController.navigate(NavigationItem.Playlist.route.goto(prompt.id.toString()))
+                }
+            })
             TextInput(viewModel)
         }
     }
@@ -140,7 +149,7 @@ fun ChatMessageList(chats: List<ChatMessage>,modifier: Modifier,  onChatSelected
 
 @Composable
 fun ChatBubbleView(chat: ChatMessage, onChatSelected: (AIServicePrompt?)-> Unit = {}) {
-    ChatBubble (chat = chat, onChatSelected = onChatSelected) {
+    ChatBubble(chat = chat, onChatSelected = onChatSelected) {
         when (chat.type) {
             MessageType.ERROR -> Text(text = chat.text)
             MessageType.RESULT -> PreviewPlaylist(
@@ -197,7 +206,9 @@ fun ChatBubbleText(text: String) {
 @Composable
 fun HomeScreenPreview() {
     val navController = rememberNavController()
-    HomeScreen(navController = navController, viewModel = HomeViewModel(geminiService = GeminiService()))
+    HomeScreen(navController = navController,
+        viewModel = HomeViewModel(geminiService = GeminiService(),
+            dataStore = DataStore(AIPlaylist.serializer())))
 }
 
 @Preview(showBackground = true)

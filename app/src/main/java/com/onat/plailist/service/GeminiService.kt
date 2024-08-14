@@ -5,6 +5,7 @@ import com.google.ai.client.generativeai.type.asTextOrNull
 import com.google.ai.client.generativeai.type.content
 import com.google.ai.client.generativeai.type.generationConfig
 import com.onat.plailist.BuildConfig
+import com.onat.plailist.model.AIPlaylist
 import com.onat.plailist.model.AIServicePrompt
 import com.onat.plailist.model.GenerativeResponse
 import kotlinx.serialization.json.Json
@@ -147,11 +148,23 @@ class GeminiService {
             text(input)
         }
         val response = model.generateContent(content)
-        val generatedData = response.text?.let { Json.decodeFromString<GenerativeResponse>(it) }
-        return if(generatedData == null){
-            Result.failure(Exception("Playlist could be generated"))
-        } else {
-            Result.success( AIServicePrompt(title = generatedData.title, prompt = prompt, playlist = generatedData.playlist))
+        try {
+            val generatedData = response.text?.let { Json.decodeFromString<GenerativeResponse>(it) }
+            return if (generatedData == null) {
+                Result.failure(Exception("Playlist could be generated"))
+            } else {
+                Result.success(
+                    AIServicePrompt(
+                        prompt = prompt,
+                        playlist = AIPlaylist(
+                            title = generatedData.title,
+                            tracks = generatedData.playlist
+                        )
+                    )
+                )
+            }
+        } catch (exception: Exception) {
+            return Result.failure(exception)
         }
     }
 }
