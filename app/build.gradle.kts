@@ -81,6 +81,7 @@ dependencies {
     implementation(libs.ktor.client.okhttp)
     implementation(libs.ktor.client.logging)
     implementation(libs.ktor.client.auth)
+    implementation(libs.coil.compose)
     implementation(files("../mediaplayback-release-1.1.1.aar"))
     //implementation(files("../musickitauth-release-1.1.2.aar"))
 

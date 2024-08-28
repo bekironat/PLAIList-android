@@ -39,13 +39,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
-import androidx.compose.ui.input.pointer.motionEventSpy
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import com.onat.plailist.NavigationItem
-import com.onat.plailist.Screen
 import com.onat.plailist.TopBar
 import com.onat.plailist.model.AIPlaylist
 import com.onat.plailist.model.AIServicePrompt
@@ -57,12 +55,10 @@ import com.onat.plailist.service.GeminiService
 import com.onat.plailist.ui.theme.Purple40
 import com.onat.plailist.ui.view.PreviewPlaylist
 import com.onat.plailist.viewmodels.HomeViewModel
-import kotlinx.serialization.KSerializer
-import org.koin.compose.koinInject
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun HomeScreen(navController: NavController, viewModel: HomeViewModel = koinInject()) {
+fun HomeScreen(navController: NavController, viewModel: HomeViewModel) {
     val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior(rememberTopAppBarState())
 
     Scaffold(

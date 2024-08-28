@@ -24,6 +24,10 @@ import com.onat.plailist.screen.HomeScreen
 import com.onat.plailist.screen.OnboardingScreen
 import com.onat.plailist.screen.PlayerScreen
 import com.onat.plailist.screen.PlaylistScreen
+import com.onat.plailist.viewmodels.HomeViewModel
+import com.onat.plailist.viewmodels.PlaylistViewModel
+import org.koin.androidx.compose.koinViewModel
+import org.koin.compose.koinInject
 
 enum class Screen {
     HOME,
@@ -78,10 +82,12 @@ fun AppNavHost(
             OnboardingScreen(navController)
         }
         composable(NavigationItem.Home.routeName) {
-            HomeScreen(navController)
+            val viewModel: HomeViewModel = koinViewModel()
+            HomeScreen(navController, viewModel)
         }
         composable(NavigationItem.Playlist.routeName, arguments = NavigationItem.Playlist.navArguments()) { backStackEntry ->
-            PlaylistScreen(navController, promptId = backStackEntry.arguments?.getString("promptId"))
+            val viewModel: PlaylistViewModel = koinViewModel()
+            PlaylistScreen(navController, viewModel,promptId = backStackEntry.arguments?.getString("promptId"))
         }
         composable(NavigationItem.Player.routeName) {
             PlayerScreen(navController)
