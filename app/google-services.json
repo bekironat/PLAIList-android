@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "643635033056",
+    "firebase_url": "https://plailist-3e7b9-default-rtdb.europe-west1.firebasedatabase.app",
+    "project_id": "plailist-3e7b9",
+    "storage_bucket": "plailist-3e7b9.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:643635033056:android:9d403e4ba99861c6b0f185",
+        "android_client_info": {
+          "package_name": "com.onat.plailist"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "643635033056-nasvu88qeqh470p0qp9hcdi1ta6ps1k3.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAtAFHK4za3uGE-X_LMFR_jcV3arklp5V8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "643635033056-nasvu88qeqh470p0qp9hcdi1ta6ps1k3.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "643635033056-a8htbkljqefeej8s2bgvrh7dq6fi22ut.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.onat.PlaiList"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

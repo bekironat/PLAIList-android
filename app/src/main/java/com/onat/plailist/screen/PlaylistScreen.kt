@@ -41,9 +41,10 @@ import com.onat.plailist.viewmodels.PlaylistViewModel
 import org.koin.compose.koinInject
 
 @Composable
-fun PlaylistResultView(result: List<AppleTrack>, modifier: Modifier = Modifier, onTrackSelected: (AppleTrack) -> Unit) {
+fun PlaylistResultView(result: List<AppleTrack?>, modifier: Modifier = Modifier, onTrackSelected: (AppleTrack) -> Unit) {
+    val list: List<AppleTrack> = result.filterNotNull()
     LazyColumn(modifier = modifier) {
-        items(items = result,
+        items(items = list,
             key = { item -> item.id }) {
         }
     }

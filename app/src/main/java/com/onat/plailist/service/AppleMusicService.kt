@@ -61,7 +61,7 @@ class AppleMusicService(private val context: Context) {
             }
             val json = Json { allowStructuredMapKeys = true
                                 ignoreUnknownKeys = true }
-            val musicResponse =json.decodeFromString(AppleMusicResponse.serializer(),data)
+            val musicResponse = json.decodeFromString(AppleMusicResponse.serializer(),data)
             val tracks = musicResponse.results.songs.data.map {
                 val image = it.attributes.artwork.url.replace("{w}", "240").replace("{h}", "240")
                 return AppleTrack(

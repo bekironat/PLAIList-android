@@ -84,7 +84,7 @@ fun HomeScreen(navController: NavController, viewModel: HomeViewModel) {
 }
 
 @Composable
-private fun TextInput(
+fun TextInput(
     viewModel: HomeViewModel,
     modifier: Modifier = Modifier
 ) {
@@ -215,4 +215,3 @@ fun ChatMessageListPreview() {
         modifier = Modifier.fillMaxSize()
     )
 }
-

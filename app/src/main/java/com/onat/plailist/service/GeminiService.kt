@@ -1,10 +1,10 @@
 package com.onat.plailist.service
 
-import com.google.ai.client.generativeai.GenerativeModel
-import com.google.ai.client.generativeai.type.asTextOrNull
-import com.google.ai.client.generativeai.type.content
-import com.google.ai.client.generativeai.type.generationConfig
-import com.onat.plailist.BuildConfig
+import com.google.firebase.Firebase
+import com.google.firebase.ai.ai
+import com.google.firebase.ai.type.GenerativeBackend
+import com.google.firebase.ai.type.content
+import com.google.firebase.ai.type.generationConfig
 import com.onat.plailist.model.AIPlaylist
 import com.onat.plailist.model.AIServicePrompt
 import com.onat.plailist.model.GenerativeResponse
@@ -122,22 +122,22 @@ const val systemInstructions = """
 
 class GeminiService {
 
-    private val model = GenerativeModel(
-        "gemini-1.5-pro",
-        BuildConfig.geminiApiKey,
-        generationConfig = generationConfig {
-            temperature = 1f
-            topK = 64
-            topP = 0.95f
-            maxOutputTokens = 8192
-            responseMimeType = "application/json"
-        },
-        systemInstruction = content { text(systemInstructions) },
-    )
+    private val model = Firebase.ai(backend = GenerativeBackend.googleAI())
+        .generativeModel(
+            modelName = "gemini-2.0-flash",
+            generationConfig = generationConfig {
+                temperature = 1f
+                topK = 64
+                topP = 0.95f
+                maxOutputTokens = 8192
+                responseMimeType = "application/json"
+            },
+            systemInstruction = content { text(systemInstructions) },
+        )
 
     suspend fun prompt(prompt: String): Result<AIServicePrompt> {
         val input = """
-            I'm putting together a playlist for user who described it as $prompt.
+            I'm putting together a playlist for user who described it as ${prompt}.
             Songs should be available on Apple Music streaming services.
             JSON output fields' names should have same example output fields' name.
             If output JSON fields are missing set them as null. Try to maximize the variation of songs and artist.
