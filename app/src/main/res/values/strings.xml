@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PlaiList</string>
+    <string name="studio_tab">Studio</string>
+    <string name="library_tab">Library</string>
+    <string name="saved_mixes">Saved Mixes</string>
+    <string name="how_to_use_studio">How to Use Studio</string>
+    <string name="quick_vibes">Quick Vibes</string>
+    <string name="instant_neural_presets">Instant Neural Presets</string>
+    <string name="auto_tune">Auto-Tune</string>
+    <string name="mood_atmosphere">Mood Atmosphere</string>
+    <string name="multi_select_enabled">Multi-select enabled</string>
+    <string name="genre_and_roots">Genre &amp; Roots</string>
+    <string name="revealed_subgenres">Revealed Subgenres</string>
+    <string name="tempo_rhythm_engine">Tempo &amp; Rhythm Engine</string>
+    <string name="bpm_synchronization">BPM Synchronization</string>
+    <string name="rhythm_signature_pattern">Rhythm Signature Pattern</string>
+    <string name="lyrical_direction">Lyrical Direction</string>
+    <string name="theme_alignment">Theme Alignment</string>
+    <string name="discovery_variance">Discovery Variance</string>
+    <string name="familiarity_vs_underground">Familiarity vs. Underground Digging</string>
+    <string name="generate_playlist_cta">Generate Playlist (15 Tracks)</string>
+    <string name="synthesizing_mix">Synthesizing Mix &amp; Live Charts…</string>
+    <string name="generate_subtitle">On-Device Neural Engine · Live Apple Music &amp; YouTube Trends</string>
+    <string name="curated_mix">CURATED MIX</string>
+    <string name="build_real_playlist_on">BUILD REAL PLAYLIST ON</string>
+    <string name="youtube_mix">YouTube Mix</string>
+    <string name="save_mix_to_library">Save Mix to Library</string>
+    <string name="saved_to_library">Saved to Library</string>
+    <string name="generated_tracklist">GENERATED TRACKLIST</string>
+    <string name="play_mix_in_player">Play Mix in PlaiList Player</string>
+    <string name="open_full_queue_youtube">Open Full Playlist Queue in YouTube</string>
+    <string name="open_in_youtube_music">Open in YouTube Music</string>
+    <string name="watch_in_youtube_app">Watch in YouTube App</string>
+    <string name="share_playlist">Share Playlist</string>
+    <string name="no_saved_mixes_title">No Saved Mixes Yet</string>
+    <string name="no_saved_mixes_body">Generate a mix in the Studio and tap \"Save Mix to Library\" to keep it here for quick YouTube &amp; YouTube Music playback.</string>
+    <string name="skip">Skip</string>
+    <string name="continue_label">Continue</string>
+    <string name="start_mixing_in_studio">Start Mixing in Studio</string>
+    <string name="ok">OK</string>
+</resources>
